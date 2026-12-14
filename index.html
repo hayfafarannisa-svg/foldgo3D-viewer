@@ -1,74 +1,78 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>FoldGo 3D Viewer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>FoldGo 3D Viewer · Petal Star</title>
+<meta name="claude:search" content="Interactive 3D viewer of the FoldGo Petal Star foldable tumbler concept. Visitors compare version 1 (before user testing) with version 2 (after testing) and step through how the bottle folds flat into a star shape. Maroon and cream product page with a rotating 3D model, fold steps, color swatches and toggles for fold-guide arrows and a cup holder accessory. A product configurator and design-thinking prototype showcase.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=DM+Sans:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: large 3D stage on the left, control panel on the right; stacks on phones. */
 :root{
-  --bg:#FFFCF7; --panel:#FFFFFF; --line:#F5DCE6; --fg:#4A3640; --muted:#8A6E78;
-  --accent:#B84A72; --accent-fg:#FFFFFF; --stage:#FFF3C9; --chip:#FDE4EE;
-  --font-display:'Fredoka', 'Trebuchet MS', sans-serif;
-  --font-body:'DM Sans', system-ui, -apple-system, sans-serif;
+  color-scheme:light;
+  --bg:#FBF5EC; --panel:#FFFFFF; --line:#EEDCD0; --fg:#3B2420; --muted:#7D5D57;
+  --accent:#6B1A1A; --accent2:#C94A3F; --accent-fg:#FFFFFF; --stage:#F3E6D3; --chip:#FBEDE6; --gold:#C9A25E;
+  --font:'Poppins',system-ui,-apple-system,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#FFFCF7; --panel:#FFFFFF; --line:#F5DCE6; --fg:#4A3640; --muted:#8A6E78;
-  --accent:#B84A72; --accent-fg:#FFFFFF; --stage:#FFF3C9; --chip:#FDE4EE; color-scheme:light}}
-:root[data-theme="dark"]{
-  --bg:#FFFCF7; --panel:#FFFFFF; --line:#F5DCE6; --fg:#4A3640; --muted:#8A6E78;
-  --accent:#B84A72; --accent-fg:#FFFFFF; --stage:#FFF3C9; --chip:#FDE4EE; color-scheme:light}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.5}
-.wrap{max-width:1240px;margin:0 auto;padding-block:20px 32px;
-  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:14.5px;line-height:1.5}
+.wrap{max-width:1280px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
 header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:16px}
-header h1{font-family:var(--font-display);font-weight:600;font-size:clamp(22px,3vw,28px);margin:0;color:var(--accent)}
+header h1{font-weight:700;font-size:clamp(22px,3vw,30px);margin:0;color:var(--accent);letter-spacing:-.5px}
+header h1 span{color:var(--accent2)}
 header p{margin:0;color:var(--muted);font-size:13px}
 .grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
-@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.stage{position:relative;background:var(--stage);border-radius:22px;aspect-ratio:4/3.4;max-width:100%;overflow:hidden;min-height:320px}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;background:var(--stage);border-radius:22px;aspect-ratio:4/3.4;overflow:hidden;min-height:340px}
 .stage canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
 .stage canvas:active{cursor:grabbing}
-.tag{position:absolute;left:18px;top:16px;font-family:var(--font-display);font-weight:500;color:var(--muted);font-size:14px}
+.tag{position:absolute;left:18px;top:16px;font-weight:600;font-size:13px;color:var(--accent-fg);background:var(--accent);padding:5px 12px;border-radius:999px}
+.specs{position:absolute;right:16px;top:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end;pointer-events:none}
+.specs span{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:12px;font-weight:500;color:var(--accent)}
 .caption{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;pointer-events:none}
-.caption .now{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-width:70%}
-.caption .now b{display:block;font-family:var(--font-display);font-weight:600;font-size:17px;color:var(--accent)}
-.caption .now span{font-size:13px;color:var(--muted)}
-.hint{font-size:12px;color:var(--muted);text-align:right}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:20px}
-.panel h2{font-family:var(--font-display);font-weight:600;font-size:24px;margin:0;line-height:1.2;text-wrap:balance}
-.panel .sub{margin:4px 0 0;color:var(--muted);font-size:13.5px}
-.label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
+.caption .now{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px 14px;max-width:72%}
+.caption .now b{display:block;font-weight:600;font-size:16px;color:var(--accent)}
+.caption .now span{font-size:12.5px;color:var(--muted)}
+.hint{font-size:11.5px;color:var(--muted);text-align:right}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:18px}
+.panel h2{font-weight:600;font-size:21px;margin:0;line-height:1.25;color:var(--accent)}
+.panel .sub{margin:4px 0 0;color:var(--muted);font-size:13px}
+.label{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 8px}
 .seg{display:flex;gap:8px;flex-wrap:wrap}
-.seg button,.ctrl button{font:inherit;font-weight:500;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 16px;cursor:pointer}
+.seg button,.ctrl button{font:inherit;font-weight:500;font-size:13.5px;border:1px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 15px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.steps button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:9px 10px;border-radius:12px;cursor:pointer}
-.steps button:hover{background:var(--chip)}
-.steps button[aria-current="step"]{background:var(--chip)}
-.steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;border:1.5px solid var(--accent);color:var(--accent);font-variant-numeric:tabular-nums}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.steps button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:12px;cursor:pointer}
+.steps button:hover,.steps button[aria-current="step"]{background:var(--chip)}
+.steps .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:12.5px;font-weight:600;border:1.5px solid var(--accent);color:var(--accent)}
 .steps button[aria-current="step"] .n{background:var(--accent);color:var(--accent-fg)}
-.steps .t{font-weight:700;font-size:14px;display:block}
-.steps .d{font-size:13px;color:var(--muted);display:block}
+.steps .t{font-weight:600;font-size:13.5px;display:block}
+.steps .d{font-size:12.5px;color:var(--muted);display:block}
 .ctrl{display:flex;gap:8px;flex-wrap:wrap}
 .ctrl button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
-.swatches{display:flex;gap:10px;flex-wrap:wrap}
-.swatches button{width:38px;height:38px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
-.swatches button[aria-pressed="true"]{outline:2.5px solid var(--fg);outline-offset:2px}
-.row{display:flex;align-items:center;gap:8px;font-size:13.5px}
-.note{font-size:12px;color:var(--muted);margin:0}
-button:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
+.swatches{display:flex;gap:9px;flex-wrap:wrap}
+.swatches button{width:34px;height:34px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.swatches button[aria-pressed="true"]{outline:2.5px solid var(--accent);outline-offset:2px}
+.toggles{display:flex;flex-direction:column;gap:6px}
+.row{display:flex;align-items:center;gap:8px;font-size:13px}
+.row input{accent-color:var(--accent);width:16px;height:16px}
+.changes{background:var(--chip);border-radius:16px;padding:14px 16px}
+.changes ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.changes li{font-size:12.5px;line-height:1.4}
+.changes li b{color:var(--accent);font-weight:600}
+.changes li i{font-style:normal;color:var(--muted);display:block;font-size:11.5px}
+.note{font-size:11.5px;color:var(--muted);margin:0}
+button:focus-visible,input:focus-visible{outline:2.5px solid var(--accent2);outline-offset:2px}
 .err{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--muted)}
-</style>
-
+[hidden]{display:none!important}
+</style></head><body>
 <div class="wrap">
   <header>
-    <h1>FoldGo</h1>
-    <p>Kelompok 2 · Design Thinking · Visualisasi konsep tumbler lipat</p>
+    <h1>Fold<span>Go</span> · Petal Star</h1>
+    <p>Kelompok 2 · Design Thinking · Prototype sebelum &amp; sesudah testing</p>
   </header>
   <div class="grid">
     <div class="stage" id="stage">
-      <span class="tag" id="tag">TwistRing</span>
+      <span class="tag" id="tag">Petal Star v2</span>
+      <div class="specs" id="specs"></div>
       <div class="caption">
         <div class="now"><b id="nowTitle">1. Bentuk utama</b><span id="nowDesc"></span></div>
         <div class="hint">Geser untuk memutar<br>Scroll atau cubit untuk zoom</div>
@@ -77,13 +81,13 @@ button:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
     <aside class="panel">
       <div>
         <h2>Lihat cara melipatnya</h2>
-        <p class="sub">Pilih konsep, lalu ikuti tahap lipatnya satu per satu.</p>
+        <p class="sub">Bandingkan desain sebelum dan sesudah testing, lalu ikuti tahap lipatnya.</p>
       </div>
       <div>
-        <p class="label">Konsep</p>
+        <p class="label">Versi prototype</p>
         <div class="seg" id="seg">
-          <button type="button" id="btn-twist" data-p="twist" aria-pressed="true">TwistRing</button>
-          <button type="button" id="btn-petal" data-p="petal" aria-pressed="false">Petal Star</button>
+          <button type="button" data-p="v1" aria-pressed="false">v1 · Sebelum testing</button>
+          <button type="button" data-p="v2" aria-pressed="true">v2 · Sesudah testing</button>
         </div>
       </div>
       <div>
@@ -99,7 +103,23 @@ button:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
         <p class="label">Warna silikon</p>
         <div class="swatches" id="swatches"></div>
       </div>
-      <label class="row"><input type="checkbox" id="spin" checked> Rotasi pelan</label>
+      <div class="toggles">
+        <label class="row" id="guideRow"><input type="checkbox" id="guide" checked> Tampilkan panah panduan lipat</label>
+        <label class="row" id="holderRow"><input type="checkbox" id="holder"> Cup holder <span style="font-size:11px;font-weight:600;color:var(--accent2);background:var(--chip);border:1px dashed var(--accent2);border-radius:999px;padding:1px 8px">ide eksplorasi</span></label>
+        <label class="row"><input type="checkbox" id="spin" checked> Rotasi pelan</label>
+      </div>
+      <div class="changes" id="changes">
+        <p class="label" style="margin-bottom:10px">Yang berubah setelah testing</p>
+        <ul>
+          <li><b>Kapasitas 600 ml</b><i>Ada penguji yang menilai botol terlalu kecil</i></li>
+          <li><b>Silikon food-grade (LSR platinum-cured)</b><i>Pertanyaan soal mikroplastik &amp; zat kimia</i></li>
+          <li><b>Batas suhu air maks. 60°C</b><i>Badan silikon tipis terasa panas di tangan; tercetak di tutup</i></li>
+          <li><b>Panduan lipat di produk</b><i>Butir "interaksi terasa nyaman" terendah (4,43)</i></li>
+          <li><b>Loop keychain di rangka kaku</b><i>Masukan Explore + menjawab keluhan "lupa bawa" dari Empathize</i></li>
+          <li><b>Pilihan warna lebih banyak</b><i>4 penguji minta tampilan lebih menarik</i></li>
+          <li style="border-top:1px dashed var(--accent2);padding-top:8px"><b style="color:var(--accent2)">Ide eksplorasi: cup holder</b><i>Belum final. Masih perlu dikaji karena menambah barang bawaan dan biaya, sedangkan HMW kami soal tumbler yang ringan dan ringkas.</i></li>
+        </ul>
+      </div>
       <p class="note">Ilustrasi konsep. Bentuk dan ukuran disederhanakan, bukan model produksi.</p>
     </aside>
   </div>
@@ -109,21 +129,28 @@ button:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
 <script>
 (function(){
+// ===== Ubah angka ini kalau tim memutuskan batas suhu lain =====
+const MAX_TEMP=60;      // derajat Celsius
+const CAPACITY='600 ml';
+
 const STEPS={
-  twist:[
-    {t:'Bentuk utama',d:'Dipakai seperti tumbler biasa, tutup dan dasar terpasang.'},
-    {t:'Lepas tutup & dasar',d:'Tutup atas dan dasar dilepas sebelum dilipat.'},
-    {t:'Pelintir & tekan',d:'Badan dipelintir sambil ditekan. Lipatan spiralnya membuat badan turun sampai pipih.'},
-    {t:'Jadi ring',d:'Badan yang sudah pipih berbentuk ring, lalu diberi tali dan pengait supaya bisa digantung di tas.'}],
-  petal:[
-    {t:'Bentuk utama & tutup',d:'Badan berlipat motif berlian berdiri di dalam rangka bintang yang pendek, lengkap dengan tutup.'},
+  v1:[
+    {t:'Bentuk utama & tutup',d:'Badan berlipat motif berlian berdiri di dalam rangka bintang, lengkap dengan tutup.'},
     {t:'Lepas tutup',d:'Tutup dilepas dari badan tumbler.'},
-    {t:'Pipihkan badan',d:'Badan ditekan lurus ke bawah. Lipatan berliannya membuat badan turun sampai pipih, rangka tetap berdiri.'},
+    {t:'Pipihkan badan',d:'Badan ditekan lurus ke bawah sampai pipih, rangka tetap berdiri.'},
     {t:'Rebahkan rangka',d:'Lima rangka direbahkan ke luar seperti kelopak.'},
-    {t:'Pasang tutup',d:'Tutup dipasang di tengah, tumbler terkunci rata berbentuk bintang.'}]
+    {t:'Pasang tutup',d:'Tutup dipasang di tengah, tumbler terkunci rata berbentuk bintang.'}],
+  v2:[
+    {t:'Bentuk utama',d:CAPACITY+', silikon food-grade (LSR platinum-cured). Kapasitas dan batas suhu tercetak di tutup.'},
+    {t:'Lepas tutup',d:'Angkat tutup dari badan. Loop keychain tetap menempel di rangka kaku.'},
+    {t:'Tekan lurus ke bawah',d:'Ikuti tanda ② di badan: tekan sampai pipih, rangka tetap berdiri.'},
+    {t:'Rebahkan rangka',d:'Ikuti panah ③ di tiap kelopak: rebahkan ke luar.'},
+    {t:'Pasang tutup',d:'Tutup dipasang di tengah, tumbler terkunci rata berbentuk bintang.'},
+    {t:'Gantung di tas',d:'Kaitkan karabiner ke tas. Tas tetap lega untuk laptop dan charger, dan FoldGo tidak tertinggal.'}]
 };
-const COLORS=[['Merah marun','#7A1518'],['Merah cabai','#B3262E'],['Sage','#6E8B74'],['Biru kabut','#5B6F8C'],['Pasir','#C49A6C'],['Arang','#3B3533']];
-let product='twist', step=0, color=COLORS[0][1], playTimer=null;
+const SPECS={v1:[],v2:[CAPACITY,'Silikon food-grade (LSR platinum-cured)','Suhu air maks. '+MAX_TEMP+'°C','Loop keychain di rangka']};
+const COLORS=[['Maroon','#6B1A1A'],['Terracotta','#C94A3F'],['Blush','#E3A99A'],['Pasir','#C49A6C'],['Sage','#6E8B74'],['Biru kabut','#5B6F8C'],['Lavender','#8E7FB0'],['Arang','#3B3533']];
+let product='v2', step=0, color=COLORS[0][1], playTimer=null;
 const $=id=>document.getElementById(id);
 const stageEl=$('stage');
 if(!window.THREE||!THREE.OrbitControls){stageEl.insertAdjacentHTML('beforeend','<div class="err">Model 3D tidak bisa dimuat. Coba muat ulang halaman.</div>');return;}
@@ -131,18 +158,18 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(reduce) $('spin').checked=false;
 
 // ---------- scene ----------
-const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 stageEl.prepend(renderer.domElement);
-renderer.domElement.setAttribute('aria-label','Model 3D tumbler lipat yang bisa diputar');
+renderer.domElement.setAttribute('aria-label','Model 3D tumbler lipat FoldGo Petal Star yang bisa diputar');
 renderer.domElement.setAttribute('role','img');
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(32,1,0.1,100);
-camera.position.set(4.9,4.2,9.0);
+camera.position.set(5.4,4.8,9.8);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.target.set(0,1.25,0); controls.enableDamping=true; controls.minDistance=4; controls.maxDistance=16;
+controls.target.set(0,1.35,0); controls.enableDamping=true; controls.minDistance=4; controls.maxDistance=17;
 controls.maxPolarAngle=Math.PI*0.49; controls.enablePan=false;
 scene.add(new THREE.HemisphereLight(0xfff4ec,0x8a6a60,0.75));
 const key=new THREE.DirectionalLight(0xffffff,0.95); key.position.set(4,8,5); key.castShadow=true;
@@ -153,19 +180,15 @@ const ground=new THREE.Mesh(new THREE.PlaneGeometry(30,30),new THREE.ShadowMater
 ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
 
 // ---------- materials ----------
-const tinted=[]; // materials that follow the chosen silicone color
+const tinted=[];
 function lin(hex){return new THREE.Color(hex).convertSRGBToLinear();}
 function silicone(opts){const m=new THREE.MeshStandardMaterial(Object.assign({roughness:0.55,metalness:0,transparent:true,side:THREE.DoubleSide},opts||{}));m.color=lin(color);tinted.push(m);return m;}
 function fixed(hex,opts){const m=new THREE.MeshStandardMaterial(Object.assign({roughness:0.6,transparent:true},opts||{}));m.color=lin(hex);return m;}
-function shade(geo,yMin,yMax,lo,hi){ // vertical gradient via vertex colors (multiplies the tint)
-  const p=geo.attributes.position,c=new Float32Array(p.count*3);
-  for(let i=0;i<p.count;i++){const k=Math.min(1,Math.max(0,(p.getY(i)-yMin)/(yMax-yMin)));const v=lo+(hi-lo)*k;c[i*3]=c[i*3+1]=c[i*3+2]=v;}
-  geo.setAttribute('color',new THREE.BufferAttribute(c,3));return geo;}
 function mesh(geo,mat){const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;return m;}
-const V2=(x,y)=>new THREE.Vector2(x,y);
+function canvasTex(draw){const c=document.createElement('canvas');c.width=c.height=256;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;t.anisotropy=4;return t;}
+function decal(tex,size){const m=new THREE.Mesh(new THREE.PlaneGeometry(size,size),new THREE.MeshStandardMaterial({map:tex,transparent:true,roughness:0.7,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));return m;}
 
 // ---------- shared parts ----------
-// origami body: rings of n vertices joined by triangles; ringFn(k,c) gives height, radius and twist of ring k at fold amount c (0 open, 1 flat)
 function foldBody(n,rows,ringFn){
   const al=Math.PI*2/n,pos=new Float32Array(rows*n*2*9),geo=new THREE.BufferGeometry();
   const attr=new THREE.BufferAttribute(pos,3);attr.setUsage(THREE.DynamicDrawUsage);geo.setAttribute('position',attr);
@@ -178,32 +201,23 @@ function foldBody(n,rows,ringFn){
     attr.needsUpdate=true;geo.computeVertexNormals();geo.computeBoundingSphere();}
   set(0);const g=new THREE.Group();g.add(m);g.userData.fold=set;return g;
 }
-function polyLid(n,R,rotY,mat){
+function polyLid(n,R,rotY){
   const g=new THREE.Group(),inner=new THREE.Group();inner.rotation.y=rotY;g.add(inner);
-  const a=mesh(new THREE.CylinderGeometry(R,R*1.01,0.14,n),mat||silicone({flatShading:true}));a.position.y=0.07;inner.add(a);
-  const b=mesh(new THREE.CylinderGeometry(R*0.72,R*0.78,0.06,n),mat||silicone({flatShading:true}));b.position.y=0.17;inner.add(b);
-  return g;
+  const a=mesh(new THREE.CylinderGeometry(R,R*1.01,0.14,n),silicone({flatShading:true}));a.position.y=0.07;inner.add(a);
+  const b=mesh(new THREE.CylinderGeometry(R*0.72,R*0.78,0.06,n),silicone({flatShading:true}));b.position.y=0.17;inner.add(b);
+  g.userData.inner=inner;return g;
 }
-
-// ---------- TwistRing (pola Kresling, segi enam) ----------
-const KR={n:6,rows:3,R:1.0,H:0.93,t1:0.795,t0:1.3};
-const T={};
-T.cup=foldBody(KR.n,KR.rows,(k,c)=>({y:k*KR.H*(1-c)+k*0.03*c,r:KR.R,t:k*(KR.t1+(KR.t0-KR.t1)*c)}));
-T.lid=polyLid(6,1.03,KR.rows*KR.t1);
-T.base=(function(){const g=new THREE.Group();const b=mesh(new THREE.CylinderGeometry(1.04,1.04,0.15,6),silicone({flatShading:true}));b.position.y=0.075;g.add(b);return g;})();
-T.strap=(function(){const g=new THREE.Group();const strapMat=fixed(0x4a2a22,{roughness:0.8});
-  const loop=mesh(new THREE.TorusGeometry(0.6,0.07,10,64),strapMat);loop.scale.set(1,1,0.45);loop.rotation.y=Math.PI/2;loop.position.y=0.55;g.add(loop);
-  const btn=mesh(new THREE.BoxGeometry(0.2,0.12,0.2),fixed(0x2a1c1b));btn.position.y=1.13;g.add(btn);
-  const hook=mesh(new THREE.TorusGeometry(0.22,0.05,10,40,Math.PI*1.4),fixed(0x9c8a86,{metalness:0.6,roughness:0.35}));hook.position.y=1.42;hook.rotation.z=-Math.PI*0.2;g.add(hook);
-  return g;})();
-
-// ---------- Petal Star ----------
-const P={};
-const YO={n:5,rows:3,R:0.95};YO.h=2*YO.R*Math.sin(Math.PI/5)*Math.sqrt(3)/2;
-P.cup=foldBody(YO.n,YO.rows,(k,c)=>({y:k*YO.h*(1-c)+k*0.03*c,r:YO.R,t:k*Math.PI/5}));
-P.lid=polyLid(5,1.0,Math.PI/5);
-P.petals=(function(){const g=new THREE.Group(); g.userData.hinges=[];
-  // five short rigid star points around the lower part of the bottle; folded flat they form a star
+function keychain(){
+  const kc=new THREE.Group();const strap=fixed(0x3B2420,{roughness:0.85});
+  const tab=mesh(new THREE.BoxGeometry(0.24,0.08,0.22),strap);tab.position.z=0.06;kc.add(tab);
+  const loop=mesh(new THREE.TorusGeometry(0.2,0.04,12,40),strap);loop.rotation.x=Math.PI/2;loop.position.z=0.34;kc.add(loop);
+  const metal=fixed(0xB8AFA9,{metalness:0.75,roughness:0.3});
+  const ring=mesh(new THREE.TorusGeometry(0.12,0.025,10,32),metal);ring.rotation.x=Math.PI/2;ring.position.z=0.56;kc.add(ring);
+  const hook=mesh(new THREE.TorusGeometry(0.17,0.03,10,40,Math.PI*1.6),metal);hook.rotation.x=Math.PI/2;hook.position.z=0.8;kc.add(hook);
+  return kc;
+}
+function petals(withMarks){
+  const g=new THREE.Group(); g.userData.hinges=[];
   const frame=fixed(0xF1E8DE,{roughness:0.32,metalness:0.05});
   const r=0.86,w=2*r*Math.tan(Math.PI/5),h=1.15,off=-Math.PI*0.3,c=0.12;
   const sh=new THREE.Shape();
@@ -213,34 +227,115 @@ P.petals=(function(){const g=new THREE.Group(); g.userData.hinges=[];
   sh.lineTo(-w/2+c*0.6,c*0.9); sh.quadraticCurveTo(-w/2,0,-w/2+c,0);
   const geo=new THREE.ExtrudeGeometry(sh,{depth:0.05,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:3,curveSegments:16});
   geo.translate(0,0,-0.025);
+  const markTex=withMarks?canvasTex(x=>{
+    x.fillStyle='#C94A3F';x.beginPath();x.arc(128,78,58,0,Math.PI*2);x.fill();
+    x.fillStyle='#fff';x.font='600 74px Poppins, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('3',128,82);
+    x.strokeStyle='#6B1A1A';x.lineWidth=16;x.lineCap='round';x.beginPath();x.moveTo(128,150);x.lineTo(128,226);x.stroke();
+    x.beginPath();x.moveTo(94,196);x.lineTo(128,230);x.lineTo(162,196);x.stroke();}):null;
   for(let i=0;i<5;i++){const pivot=new THREE.Group(); pivot.rotation.y=off-i*Math.PI*2/5;
     const hinge=new THREE.Group(); hinge.position.set(r,0.07,0); pivot.add(hinge);
     const m=mesh(geo,frame); m.rotation.y=Math.PI/2; hinge.add(m);
     const pin=mesh(new THREE.CylinderGeometry(0.035,0.035,w*0.55,16),frame); pin.rotation.x=Math.PI/2; hinge.add(pin);
+    if(markTex){const d=decal(markTex,0.42);d.rotation.y=Math.PI/2;d.position.set(0.049,0.5,0);hinge.add(d);}
     g.add(pivot); g.userData.hinges.push(hinge);}
-  const base=mesh(new THREE.CylinderGeometry(1.1,1.1,0.1,5),frame);base.position.y=0.05;
-  g.add(base);
+  const base=mesh(new THREE.CylinderGeometry(1.1,1.1,0.1,5),frame);base.position.y=0.05;g.add(base);
+  if(withMarks){const kc=keychain();kc.position.set(0,0.05,1.02);g.add(kc);}
+  return g;
+}
+function arrow(dir){ // dir: 'up' | 'down'
+  const g=new THREE.Group(),inner=new THREE.Group();g.add(inner);
+  const mat=fixed(0xC94A3F,{roughness:0.4,emissive:new THREE.Color(0x3a0a0a)});
+  const shaft=mesh(new THREE.CylinderGeometry(0.06,0.06,0.5,16),mat);shaft.position.y=0.25;inner.add(shaft);
+  const head=mesh(new THREE.ConeGeometry(0.17,0.3,24),mat);head.position.y=0.62;inner.add(head);
+  if(dir==='down')inner.rotation.x=Math.PI;
+  g.userData.bob=inner;return g;
+}
+
+// ---------- Petal Star v1 (sebelum testing) ----------
+const YO={n:5,rows:3,R:0.95};YO.h=2*YO.R*Math.sin(Math.PI/5)*Math.sqrt(3)/2;
+const PH=YO.rows*YO.h;
+const P1={};
+P1.cup=foldBody(YO.n,YO.rows,(k,c)=>({y:k*YO.h*(1-c)+k*0.03*c,r:YO.R,t:k*Math.PI/5}));
+P1.lid=polyLid(5,1.0,Math.PI/5);
+P1.petals=petals(false);
+
+// ---------- Petal Star v2 (sesudah testing) ----------
+const H2=YO.h*1.2, PH2=YO.rows*H2;   // badan lebih tinggi untuk kapasitas 600 ml
+const P2={};
+P2.cup=foldBody(YO.n,YO.rows,(k,c)=>({y:k*H2*(1-c)+k*0.03*c,r:YO.R,t:k*Math.PI/5}));
+// tanda ② "tekan" pada badan (menempel di cincin atas, ikut turun saat dipipihkan)
+P2.press=(function(){const g=new THREE.Group();
+  const tex=canvasTex(x=>{x.fillStyle='#FBF5EC';x.beginPath();x.arc(128,128,112,0,Math.PI*2);x.fill();
+    x.fillStyle='#C94A3F';x.beginPath();x.arc(128,128,92,0,Math.PI*2);x.fill();
+    x.fillStyle='#fff';x.font='600 64px Poppins, sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('2',128,92);
+    x.strokeStyle='#fff';x.lineWidth=13;x.lineCap='round';x.beginPath();x.moveTo(128,128);x.lineTo(128,186);x.stroke();
+    x.beginPath();x.moveTo(104,164);x.lineTo(128,190);x.lineTo(152,164);x.stroke();});
+  const d=decal(tex,0.5);d.rotation.x=-Math.PI/2;d.position.y=0.012;g.add(d);
+  const ring=mesh(new THREE.CylinderGeometry(0.33,0.33,0.02,40),fixed(0xFBF5EC));ring.position.y=0.002;g.add(ring);
   return g;})();
+P2.lid=(function(){const g=polyLid(5,1.0,Math.PI/5);
+  // cetakan kapasitas + batas suhu di atas tutup
+  const tex=canvasTex(x=>{x.fillStyle='rgba(251,245,236,0.92)';x.beginPath();x.arc(128,128,124,0,Math.PI*2);x.fill();
+    x.strokeStyle='#6B1A1A';x.lineWidth=5;x.beginPath();x.arc(128,128,112,0,Math.PI*2);x.stroke();
+    x.fillStyle='#6B1A1A';x.textAlign='center';x.textBaseline='middle';
+    x.font='700 58px Poppins, sans-serif';x.fillText(CAPACITY.replace(' ',''),128,104);
+    x.font='600 25px Poppins, sans-serif';x.fillStyle='#C94A3F';x.fillText('MAKS. '+MAX_TEMP+'°C',128,154);
+    x.font='500 17px Poppins, sans-serif';x.fillStyle='#7D5D57';x.fillText('LSR food-grade',128,188);});
+  const d=decal(tex,0.98);d.rotation.x=-Math.PI/2;d.position.y=0.205;g.add(d);g.userData.decal=d;
+  return g;})();
+P2.petals=petals(true);
+// cup holder aksesori: selongsong + pegangan, untuk minuman yang lebih hangat
+P2.sleeve=(function(){const g=new THREE.Group();g.userData.maxO=0.55;const mat=fixed(0xC9A25E,{roughness:0.9,side:THREE.DoubleSide});
+  const s=mesh(new THREE.CylinderGeometry(1.02,0.99,1.05,48,1,true),mat);s.position.y=0.1+PH2*0.5;g.add(s);
+  const h=mesh(new THREE.TorusGeometry(0.36,0.075,14,40,Math.PI),mat);h.rotation.z=-Math.PI/2;h.position.set(1.01,0.1+PH2*0.5,0);g.add(h);
+  const edge=new THREE.LineDashedMaterial({color:0xC94A3F,dashSize:0.12,gapSize:0.08,transparent:true});
+  [0.1+PH2*0.5-0.525,0.1+PH2*0.5+0.525].forEach(y=>{const pts=[];for(let i=0;i<=64;i++){const a=i/64*Math.PI*2;pts.push(new THREE.Vector3(Math.sin(a)*1.04,y,Math.cos(a)*1.04));}
+    const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),edge);l.computeLineDistances();g.add(l);});
+  return g;})();
+P2.bag=(function(){const g=new THREE.Group();
+  const fab=fixed(0x5B6F8C,{roughness:0.95}),fab2=fixed(0x4A5C77,{roughness:0.95}),web=fixed(0x2F3B4E,{roughness:0.9});
+  function rbox(w,h,d,r,mat){const sh=new THREE.Shape();sh.moveTo(-w/2+r,0);sh.lineTo(w/2-r,0);sh.quadraticCurveTo(w/2,0,w/2,r);sh.lineTo(w/2,h-r);sh.quadraticCurveTo(w/2,h,w/2-r,h);sh.lineTo(-w/2+r,h);sh.quadraticCurveTo(-w/2,h,-w/2,h-r);sh.lineTo(-w/2,r);sh.quadraticCurveTo(-w/2,0,-w/2+r,0);
+    const geo=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:0.06,bevelSize:0.06,bevelSegments:3,curveSegments:12});geo.translate(0,0,-d/2);return mesh(geo,mat);}
+  const body=rbox(2.8,3.5,1.05,0.55,fab);body.position.z=-0.8;g.add(body);
+  const pocket=rbox(2.1,1.4,0.3,0.35,fab2);pocket.position.set(0,0.35,-0.18);g.add(pocket);
+  const laptop=mesh(new THREE.BoxGeometry(2.1,0.9,0.09),fixed(0xCFCFD2,{metalness:0.5,roughness:0.35}));laptop.position.set(-0.1,3.45,-0.95);g.add(laptop);
+  const charger=mesh(new THREE.BoxGeometry(0.4,0.5,0.28),fixed(0x2B2B2E));charger.position.set(0.95,3.55,-0.7);g.add(charger);
+  const handle=mesh(new THREE.TorusGeometry(0.4,0.07,10,30,Math.PI),web);handle.position.set(0,3.55,-0.55);g.add(handle);
+  const strapGeo=new THREE.BoxGeometry(0.22,0.9,0.06);
+  [-0.85,0.85].forEach(x=>{const st=mesh(strapGeo,web);st.position.set(x,2.65,-0.24);g.add(st);});
+  const dring=mesh(new THREE.TorusGeometry(0.13,0.03,10,30),fixed(0xB8AFA9,{metalness:0.75,roughness:0.3}));dring.position.set(0.85,2.2,-0.08);g.add(dring);
+  return g;})();
+P2.g_up=arrow('up');
+P2.g_down=arrow('down');
+P2.g_out=(function(){const g=new THREE.Group();g.userData.bobs=[];
+  for(let i=0;i<5;i++){const pv=new THREE.Group();pv.rotation.y=-Math.PI*0.3-i*Math.PI*2/5;
+    const a=arrow('up');a.rotation.z=-Math.PI/2;a.position.set(1.75,0.55,0);pv.add(a);g.add(pv);g.userData.bobs.push(a.userData.bob);}
+  return g;})();
+P2.g_lid=arrow('down');
 
 // ---------- stage targets ----------
-// p position, r rotation, s scale, o opacity, a petal hinge angle
-const lidAside=(x)=>({p:[x*0.9,0.02,-1.3],r:[0,0,0],s:[1,1,1],o:1});
-const TH=KR.rows*KR.H;
-const TS=[
-  {cup:{p:[0,0.15,0],f:0}, lid:{p:[0,0.15+TH,0]}, base:{p:[0,0,0]}},
-  {cup:{p:[0,0.15,0],f:0}, lid:lidAside(-2.5), base:{p:[2.4,0,0.7]}},
-  {cup:{p:[0,0.02,0],f:1}, lid:lidAside(-2.5), base:{p:[2.4,0,0.7]}},
-  {cup:{p:[0,1.15,0],r:[Math.PI/2,0,0],f:1}, strap:{p:[0,1.15,0]}, lid:lidAside(-2.5), base:{p:[2.4,0,0.7]}}
-];
-const PH=YO.rows*YO.h;
-const PS=[
+const lidAside=(x)=>({p:[x*0.9,0.02,-1.3]});
+const PS1=[
   {cup:{p:[0,0.1,0],f:0}, petals:{a:0.16}, lid:{p:[0,0.12+PH,0]}},
   {cup:{p:[0,0.1,0],f:0}, petals:{a:0.16}, lid:lidAside(-2.6)},
   {cup:{p:[0,0.1,0],f:1}, petals:{a:0.16}, lid:lidAside(-2.6)},
   {cup:{p:[0,0.1,0],f:1}, petals:{a:1.05}, lid:lidAside(-2.6)},
   {cup:{p:[0,0.1,0],f:1}, petals:{a:Math.PI/2-0.04}, lid:{p:[0,0.2,0]}}
 ];
-const sets={twist:{parts:T,stages:TS,root:new THREE.Group()},petal:{parts:P,stages:PS,root:new THREE.Group()}};
+const topY=f=>0.1+YO.rows*(H2*(1-f)+0.03*f); // tinggi cincin atas badan v2
+const PS2=[
+  {cup:{p:[0,0.1,0],f:0}, press:{p:[0,topY(0),0]}, petals:{a:0.16}, lid:{p:[0,0.12+PH2,0]}, sleeve:{}},
+  {cup:{p:[0,0.1,0],f:0}, press:{p:[0,topY(0),0]}, petals:{a:0.16}, lid:lidAside(-2.6), g_up:{p:[0,0.4+PH2,0]}},
+  {cup:{p:[0,0.1,0],f:1}, press:{p:[0,topY(1),0]}, petals:{a:0.16}, lid:lidAside(-2.6), g_down:{p:[0,2.4,0]}},
+  {cup:{p:[0,0.1,0],f:1}, press:{p:[0,topY(1),0]}, petals:{a:1.05}, lid:lidAside(-2.6), g_out:{}},
+  {cup:{p:[0,0.1,0],f:1}, petals:{a:Math.PI/2-0.04}, lid:{p:[0,0.2,0]}, g_lid:{p:[0,1.25,0]}}
+];
+// adegan 6: FoldGo terlipat digantung di D-ring tas (posisi dihitung supaya semua bagian tetap menyatu)
+Object.values(P2).forEach(o=>o.rotation.order='ZYX');
+const HS=0.42,HE=new THREE.Euler(Math.PI/2,0,Math.PI,'ZYX'),HA=new THREE.Vector3(0.85,2.2-1.99*HS,0.12);
+const hang=(x,y,z)=>{const v=new THREE.Vector3(x,y,z).multiplyScalar(HS).applyEuler(HE).add(HA);return {p:[v.x,v.y,v.z],r:[Math.PI/2,0,Math.PI],s:[HS,HS,HS]};};
+PS2.push({cup:Object.assign(hang(0,0.1,0),{f:1}), petals:Object.assign(hang(0,0,0),{a:Math.PI/2-0.04}), lid:hang(0,0.2,0), bag:{}});
+const sets={v1:{parts:P1,stages:PS1,root:new THREE.Group()},v2:{parts:P2,stages:PS2,root:new THREE.Group()}};
 Object.values(sets).forEach(S=>{scene.add(S.root);Object.entries(S.parts).forEach(([k,o])=>{
   o.userData.cur={p:[0,0,0],r:[0,0,0],s:[1,1,1],o:0,a:0,f:0};o.userData.tgt=JSON.parse(JSON.stringify(o.userData.cur));S.root.add(o);});});
 
@@ -249,15 +344,17 @@ function applyTargets(snap){
     const st=S.stages[step]||{};
     Object.entries(S.parts).forEach(([k,o])=>{
       const t=o.userData.tgt, d=(name===product)?st[k]:null;
-      if(d){t.p=d.p||[0,0,0];t.r=d.r||[0,0,0];t.s=d.s||[1,1,1];t.o=d.o===undefined?1:d.o;if(d.a!==undefined)t.a=d.a;if(d.f!==undefined)t.f=d.f;}
-      else{t.o=0; if(name!==product){}}
+      if(d){t.p=d.p||[0,0,0];t.r=d.r||[0,0,0];t.s=d.s||[1,1,1];t.o=1;if(d.a!==undefined)t.a=d.a;if(d.f!==undefined)t.f=d.f;
+        if(k.startsWith('g_')&&!$('guide').checked)t.o=0;
+        if(k==='sleeve'&&!$('holder').checked)t.o=0;}
+      else t.o=0;
       if(snap) o.userData.cur=JSON.parse(JSON.stringify(t));
     });
   });
 }
 function lerpArr(a,b,k){for(let i=0;i<a.length;i++)a[i]+=(b[i]-a[i])*k;}
-function setOpacity(o,v){o.visible=v>0.02;o.traverse(n=>{if(n.material){n.material.opacity=v;n.material.depthWrite=v>0.5;n.castShadow=v>0.5;}});}
-function update(dt){
+function setOpacity(o,v){o.visible=v>0.02;const mx=o.userData.maxO||1;o.traverse(n=>{if(n.material){n.material.opacity=n.isLine?v:v*mx;if(!n.material.map)n.material.depthWrite=v>0.5;n.castShadow=v>0.5;}});}
+function update(dt,time){
   const k=reduce?1:1-Math.exp(-dt*5);
   Object.values(sets).forEach(S=>Object.values(S.parts).forEach(o=>{
     const c=o.userData.cur,t=o.userData.tgt;
@@ -266,33 +363,44 @@ function update(dt){
     setOpacity(o,c.o);
     if(o.userData.hinges) o.userData.hinges.forEach(h=>h.rotation.z=-c.a);
     if(o.userData.fold) o.userData.fold(c.f);
+    const bob=reduce?0:Math.sin(time*4)*0.12;
+    if(o.userData.bob) o.userData.bob.position.y=(o.userData.bob.rotation.x?-1:1)*bob;
+    if(o.userData.bobs) o.userData.bobs.forEach(b=>b.position.y=bob);
   }));
 }
 
 // ---------- UI ----------
 function renderSteps(){
   const list=$('steps');list.innerHTML='';
-  STEPS[product].forEach((s,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.id='step-'+i;
+  STEPS[product].forEach((s,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';
     b.innerHTML='<span class="n">'+(i+1)+'</span><span><span class="t"></span><span class="d"></span></span>';
     b.querySelector('.t').textContent=s.t;b.querySelector('.d').textContent=s.d;
     if(i===step)b.setAttribute('aria-current','step');
     b.addEventListener('click',()=>{stopPlay();go(i);});li.appendChild(b);list.appendChild(li);});
 }
+function renderSpecs(){const el=$('specs');el.innerHTML='';SPECS[product].forEach(s=>{const sp=document.createElement('span');sp.textContent=s;el.appendChild(sp);});
+  if(product==='v2'&&$('holder').checked&&step===0){const sp=document.createElement('span');sp.textContent='Cup holder: ide eksplorasi, belum final';sp.style.cssText='border:1px dashed #C94A3F;color:#C94A3F';el.appendChild(sp);}}
 function go(i){
-  const n=STEPS[product].length;step=(i+n)%n;applyTargets(false);renderSteps();
+  const n=STEPS[product].length;step=(i+n)%n;applyTargets(false);renderSteps();renderSpecs();
+  P2.lid.userData.decal.rotation.z=(product==='v2'&&step===5)?Math.PI:0; // label tegak saat digantung
   const s=STEPS[product][step];$('nowTitle').textContent=(step+1)+'. '+s.t;$('nowDesc').textContent=s.d;
-  $('tag').textContent=product==='twist'?'TwistRing':'Petal Star';
 }
-document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{
-  product=b.dataset.p;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));
-  step=0;go(0);}));
+function setProduct(p){
+  product=p;document.querySelectorAll('#seg button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.p===p)));
+  $('tag').textContent=p==='v1'?'Petal Star v1 · sebelum testing':'Petal Star v2 · sesudah testing';
+  const v2=p==='v2';$('changes').hidden=!v2;$('guideRow').hidden=!v2;$('holderRow').hidden=!v2;
+  renderSpecs();step=0;go(0);
+}
+document.querySelectorAll('#seg button').forEach(b=>b.addEventListener('click',()=>{stopPlay();setProduct(b.dataset.p);}));
 $('prev').addEventListener('click',()=>{stopPlay();go(step-1);});
 $('next').addEventListener('click',()=>{stopPlay();go(step+1);});
+$('guide').addEventListener('change',()=>applyTargets(false));
+$('holder').addEventListener('change',()=>{if($('holder').checked&&step!==0){stopPlay();go(0);}else{applyTargets(false);renderSpecs();}});
 function stopPlay(){if(playTimer){clearInterval(playTimer);playTimer=null;$('play').setAttribute('aria-pressed','false');$('play').textContent='Putar otomatis';}}
 $('play').addEventListener('click',()=>{if(playTimer){stopPlay();return;}
-  $('play').setAttribute('aria-pressed','true');$('play').textContent='Berhenti';playTimer=setInterval(()=>go(step+1),2200);});
+  $('play').setAttribute('aria-pressed','true');$('play').textContent='Berhenti';playTimer=setInterval(()=>go(step+1),2400);});
 const sw=$('swatches');
-COLORS.forEach(([name,hex],i)=>{const b=document.createElement('button');b.type='button';b.id='color-'+i;b.style.background=hex;
+COLORS.forEach(([name,hex])=>{const b=document.createElement('button');b.type='button';b.style.background=hex;
   b.setAttribute('aria-label',name);b.title=name;b.setAttribute('aria-pressed',String(hex===color));
   b.addEventListener('click',()=>{color=hex;tinted.forEach(m=>m.color.copy(lin(hex)));sw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));});
   sw.appendChild(b);});
@@ -300,13 +408,13 @@ COLORS.forEach(([name,hex],i)=>{const b=document.createElement('button');b.type=
 function resize(){const w=stageEl.clientWidth,h=stageEl.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
 new ResizeObserver(resize).observe(stageEl);resize();
 
-go(0);applyTargets(true);
+setProduct('v2');applyTargets(true);
+window.__foldgo={go:i=>go(i),setProduct,applyTargets,update};
 let last=performance.now();
 function loop(now){const dt=Math.min(0.05,(now-last)/1000);last=now;
   if($('spin').checked){Object.values(sets).forEach(S=>S.root.rotation.y+=dt*0.25);}
-  update(dt);controls.update();renderer.render(scene,camera);requestAnimationFrame(loop);}
+  update(dt,now/1000);controls.update();renderer.render(scene,camera);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>
-
 </body></html>
